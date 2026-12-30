@@ -347,3 +347,19 @@ function downloadPDF() {
 
   capturePage(0);
 }
+
+;(() => {
+  const input = document.getElementById('input');
+  const counter = document.createElement('output');
+  counter.setAttribute('for', input.id);
+  counter.style.display = 'block';
+  input.after(counter);
+  const update = () => {
+    const rows = input.value.split(/\r?\n/).map(row => row.trim()).filter(Boolean);
+    counter.textContent = rows.length + ' lines · ' + (rows.length - new Set(rows).size) + ' repeated lines';
+  };
+  input.addEventListener('input', update);
+  document.addEventListener('click', () => setTimeout(update, 0));
+  document.addEventListener('change', () => setTimeout(update, 150));
+  update();
+})();
